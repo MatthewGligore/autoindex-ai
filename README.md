@@ -13,10 +13,10 @@ AI-powered image renaming and organization using YOLOv8 object detection.
 
 ## Versioning
 
-The project version is defined in `src/__init__.py` as `__version__`.
-The CLI reads that same value, so `python main.py version` always prints the release version from one place.
+The project version is defined in `backend/src/__init__.py` as `__version__`.
+The CLI reads that same value, so `python backend/main.py version` always prints the release version from one place.
 
-When you release a new version, update `src/__init__.py` first and then mirror the same version number in this README.
+When you release a new version, update `backend/src/__init__.py` first and then mirror the same version number in this README.
 
 ## What It Does
 
@@ -33,18 +33,20 @@ Supported formats:
 
 ```text
 .
-├── main.py
-├── requirements.txt
-├── src/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── file_organizer.py
-│   ├── filename_generator.py
-│   ├── gui_app.py
-│   ├── image_loader.py
-│   ├── object_detector.py
-│   └── utils.py
-└── tests/
+├── backend/
+│   ├── main.py
+│   ├── requirements.txt
+│   ├── src/
+│   │   ├── __init__.py
+│   │   ├── config.py
+│   │   ├── file_organizer.py
+│   │   ├── filename_generator.py
+│   │   ├── gui_app.py
+│   │   ├── image_loader.py
+│   │   ├── object_detector.py
+│   │   └── utils.py
+│   └── tests/
+└── frontend/
 ```
 
 ## Setup
@@ -59,7 +61,7 @@ cd Smart-Image-File-Organizer
 ### 2. Use a supported Python version
 
 This project's pinned ML dependencies are tested with Python 3.11.
-Python 3.13+ is not currently supported by the pinned versions in `requirements.txt`.
+Python 3.13+ is not currently supported by the pinned versions in `backend/requirements.txt`.
 
 Check your version:
 
@@ -87,7 +89,7 @@ source .venv/bin/activate
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r backend/requirements.txt
 ```
 
 ### 5. Model weights
@@ -100,7 +102,7 @@ Default model in config is `yolov8l`.
 ### 6. Verify install
 
 ```bash
-python main.py version
+python backend/main.py version
 ```
 
 If you get dependency resolution errors, confirm both of these:
@@ -110,34 +112,42 @@ If you get dependency resolution errors, confirm both of these:
 
 ## Usage
 
+### Run backend API (web/mobile)
+
+```bash
+python backend/app.py
+```
+
+API docs and deployment notes are in `backend/README.md`.
+
 ### Show version
 
 ```bash
-python main.py version
+python backend/main.py version
 ```
 
 ### Analyze one image
 
 ```bash
-python main.py analyze /path/to/image.jpg
+python backend/main.py analyze /path/to/image.jpg
 ```
 
 ### Organize a folder (safe preview)
 
 ```bash
-python main.py organize /path/to/images --dry-run
+python backend/main.py organize /path/to/images --dry-run
 ```
 
 ### Organize and rename without prompts
 
 ```bash
-python main.py organize /path/to/images --approve-all
+python backend/main.py organize /path/to/images --approve-all
 ```
 
 ### Launch desktop GUI
 
 ```bash
-python main.py gui
+python backend/main.py gui
 ```
 
 GUI notes:
@@ -154,7 +164,7 @@ GUI notes:
 
 ## Configuration
 
-Main settings are in `src/config.py`:
+Main settings are in `backend/src/config.py`:
 
 - `AI_MODEL_NAME`
 - `MODEL_CONFIDENCE_THRESHOLD`
@@ -165,7 +175,7 @@ Main settings are in `src/config.py`:
 ## Known Limitations
 
 - Performance depends on hardware and model size.
-- No automated tests in `tests/` yet.
+- No automated tests in `backend/tests/` yet.
 - Scene classification uses simple heuristic rules.
 
 ## Roadmap
