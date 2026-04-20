@@ -120,6 +120,16 @@ python backend/app.py
 
 API docs and deployment notes are in `backend/README.md`.
 
+### Run iOS app (Expo)
+
+```bash
+cd mobile/AutoIndexIOS
+export EXPO_PUBLIC_API_BASE_URL=http://127.0.0.1:10034
+npm run ios
+```
+
+See `mobile/AutoIndexIOS/README.md` for device testing details.
+
 ### Show version
 
 ```bash
