@@ -1,5 +1,6 @@
 # Core dependencies
-python>=3.9
+# Python 3.11 is the supported runtime for these pinned dependencies.
+# See README for the one-venv setup and versioning notes.
 
 # Computer Vision & AI
 opencv-python==4.8.0.76
@@ -7,7 +8,6 @@ pillow==10.0.0
 torch==2.0.1
 torchvision==0.15.2
 ultralytics==8.0.187  # YOLOv8
-yolo==0.0.2
 
 # Image processing
 numpy==1.24.3

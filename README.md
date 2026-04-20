@@ -11,6 +11,13 @@ AI-powered image renaming and organization using YOLOv8 object detection.
 - Core modules are in place and functional
 - Test suite is not yet implemented
 
+## Versioning
+
+The project version is defined in `src/__init__.py` as `__version__`.
+The CLI reads that same value, so `python main.py version` always prints the release version from one place.
+
+When you release a new version, update `src/__init__.py` first and then mirror the same version number in this README.
+
 ## What It Does
 
 The app scans images, detects objects, infers simple scene context, and generates descriptive filenames.
@@ -49,23 +56,57 @@ git clone <your-repo-url>
 cd Smart-Image-File-Organizer
 ```
 
-### 2. Set up a Python virtual environment
+### 2. Use a supported Python version
 
-Create and activate a virtual environment using your preferred tooling.
+This project's pinned ML dependencies are tested with Python 3.11.
+Python 3.13+ is not currently supported by the pinned versions in `requirements.txt`.
 
-### 3. Install dependencies
+Check your version:
 
 ```bash
-pip install --upgrade pip
-pip install -r requirements.txt
+python3 --version
 ```
 
-### 4. Model weights
+If needed, install Python 3.11 and use it for this project.
+
+### 3. Create and activate a virtual environment
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+```
+
+If your system already maps `python3` to 3.11, you can use:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### 5. Model weights
 
 Default model in config is `yolov8l`.
 
 - If `yolov8l.pt` is already in the project root, it will be used.
 - If not present, Ultralytics may download it automatically on first run.
+
+### 6. Verify install
+
+```bash
+python main.py version
+```
+
+If you get dependency resolution errors, confirm both of these:
+
+1. Your venv is active (`which python` should point to this project's `.venv`).
+2. Your Python version is 3.11.
 
 ## Usage
 
