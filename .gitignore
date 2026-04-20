@@ -1,0 +1,66 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Python environment and local settings
+.python-version
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
+
+# Python packaging and dependency managers
+pip-wheel-metadata/
+Pipfile.lock
+poetry.lock
+
+# Build and packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+site/
+
+# Type checkers and analysis tools
+.pyre/
+.pytype/
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime logs and local artifacts
+logs/
+*.log
+*.tmp
+tmp/
+temp/
+
+# Model weights and large binaries
+*.pt
+*.pth
+*.onnx
+
+# Jupyter
+.ipynb_checkpoints/
