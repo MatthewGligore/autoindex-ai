@@ -7,6 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from src.api.image_decode import decode_upload_to_bgr
 from src import config, utils
 from src.file_organizer import FileOrganizer
 from src.filename_generator import FilenameGenerator
@@ -62,8 +63,7 @@ class ApiService:
         if not content:
             raise ValueError("Empty file upload")
 
-        image_np = np.frombuffer(content, np.uint8)
-        image = cv2.imdecode(image_np, cv2.IMREAD_COLOR)
+        image = decode_upload_to_bgr(content, filename)
         if image is None:
             raise ValueError("Unable to decode uploaded image")
 

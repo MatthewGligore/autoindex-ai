@@ -10,7 +10,18 @@ from typing import List
 PROJECT_ROOT = Path(__file__).parent.parent
 
 # Supported image formats
-SUPPORTED_FORMATS: List[str] = [".jpg", ".jpeg", ".png", ".tiff", ".tif", ".bmp", ".gif", ".webp"]
+SUPPORTED_FORMATS: List[str] = [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".tiff",
+    ".tif",
+    ".bmp",
+    ".gif",
+    ".webp",
+    ".heic",
+    ".heif",
+]
 
 # AI Model Configuration
 AI_MODEL_NAME = "yolov8l"  # YOLOv8 large model
