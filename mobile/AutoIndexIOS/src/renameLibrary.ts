@@ -52,13 +52,16 @@ export async function applyRenamesInPhotoLibrary(
       }
     }
 
-    const dest = `${cacheBase}autoindex_${Date.now()}_${i}_${name}`;
+    const tempDir = `${cacheBase}autoindex_${Date.now()}_${i}/`;
+    const dest = `${tempDir}${name}`;
 
     try {
+      await FileSystem.makeDirectoryAsync(tempDir, { intermediates: true });
       await FileSystem.copyAsync({ from: fromUri, to: dest });
       await MediaLibrary.createAssetAsync(dest);
       created++;
       await FileSystem.deleteAsync(dest, { idempotent: true });
+      await FileSystem.deleteAsync(tempDir, { idempotent: true });
 
       if (assetId) {
         try {

@@ -2,6 +2,19 @@
 
 Flask API for Smart Image File Organizer, including mobile-friendly versioned endpoints.
 
+## Filename generation behavior
+
+The backend filename generator now:
+
+- prioritizes unique object labels by highest confidence,
+- uses scene-derived location terms for `with_location` template output,
+- avoids duplicate tokens in detailed names.
+
+Examples:
+
+- `chair` in `indoor` scene -> `chair_in_indoors`
+- duplicate `cake` detections in `food` scene -> `cake_food`
+
 ## Run locally
 
 ```bash
@@ -30,6 +43,16 @@ Versioned (`/api/v1`) and compatibility (`/api`) routes are both available:
 - `FLASK_DEBUG` - `true`/`false` (default `true`)
 - `CORS_ORIGINS` - comma-separated origins or `*`
 - `MAX_UPLOAD_BYTES` - request payload cap (default `20971520`, 20MB)
+
+## Tests
+
+From repo root:
+
+```bash
+python -m pytest backend/tests -q
+```
+
+The test suite includes `backend/tests/test_filename_generator.py` for key filename generation scenarios.
 
 ## Production deployment
 

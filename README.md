@@ -9,7 +9,7 @@ AI-powered image renaming and organization using YOLOv8 object detection.
 - Desktop GUI implemented with optional drag-and-drop
 - Safe renaming with conflict handling and `.bak` backups
 - Core modules are in place and functional
-- Test suite is not yet implemented
+- Backend unit tests are now in place for filename generation behavior
 
 ## Versioning
 
@@ -24,7 +24,7 @@ The app scans images, detects objects, infers simple scene context, and generate
 
 Examples:
 - `IMG_1234.jpg` -> `dog_in_park.jpg`
-- `DSC00567.JPG` -> `person_in_indoor.jpg`
+- `DSC00567.JPG` -> `person_in_indoors.jpg`
 
 Supported formats:
 - `.jpg`, `.jpeg`, `.png`, `.tiff`, `.tif`, `.bmp`, `.gif`, `.webp`
@@ -185,8 +185,17 @@ Main settings are in `backend/src/config.py`:
 ## Known Limitations
 
 - Performance depends on hardware and model size.
-- No automated tests in `backend/tests/` yet.
 - Scene classification uses simple heuristic rules.
+
+## Tests
+
+Run backend unit tests:
+
+```bash
+python -m pytest backend/tests -q
+```
+
+Current tests cover filename generation behavior, including confidence-based primary label selection, scene-aware location naming, and duplicate label handling.
 
 ## Roadmap
 
