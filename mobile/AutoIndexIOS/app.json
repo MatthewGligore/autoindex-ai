@@ -1,18 +1,20 @@
 {
   "expo": {
-    "name": "AutoIndexIOS",
-    "slug": "AutoIndexIOS",
+    "name": "AutoIndex",
+    "slug": "autoindex",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/logo.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
+    "scheme": "autoindex",
     "splash": {
       "image": "./assets/logo.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
     "ios": {
+      "bundleIdentifier": "com.simplytechsolutions.autoindex",
       "supportsTablet": true,
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "AutoIndex needs access to your photos to analyze and suggest filenames.",

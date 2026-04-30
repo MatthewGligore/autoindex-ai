@@ -1,5 +1,17 @@
 # React + TypeScript + Vite
 
+This frontend includes static, deployable legal/support pages for App Store metadata:
+
+- `public/privacy.html`
+- `public/support.html`
+
+When this app is deployed, these resolve to:
+
+- `/privacy.html`
+- `/support.html`
+
+If you are routing from a separate website domain, map those URLs to your canonical support/privacy paths.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

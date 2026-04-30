@@ -65,6 +65,14 @@ def analyze_upload():
 
     uploaded = request.files.get("file")
     if uploaded is None:
+        # Be tolerant of browser/framework multipart key variations.
+        for key in ("files", "file[]", "files[]"):
+            uploaded = request.files.get(key)
+            if uploaded is not None:
+                break
+    if uploaded is None and request.files:
+        uploaded = next(iter(request.files.values()), None)
+    if uploaded is None:
         return fail("file is required", code="validation_error")
     try:
         return ok(_service().analyze_upload(uploaded.filename or "", uploaded.read()))
@@ -94,6 +102,14 @@ def organize_preview_upload():
         return response
 
     uploads = request.files.getlist("files")
+    if not uploads:
+        for key in ("file", "file[]", "files[]"):
+            uploads = request.files.getlist(key)
+            if uploads:
+                break
+    if not uploads and request.files:
+        uploads = list(request.files.values())
+
     file_payload = [(upload.filename or "", upload.read()) for upload in uploads]
     try:
         return ok(_service().preview_uploads(file_payload))
