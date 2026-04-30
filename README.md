@@ -211,6 +211,14 @@ For troubleshooting:
 - Check logs in `logs/organizer.log`.
 - Confirm dependencies are installed in your active Python environment.
 
+Business/contact and release docs:
+- Support: `SUPPORT.md`
+- Privacy policy: `PRIVACY_POLICY.md`
+- App Store metadata draft: `APP_STORE_CONNECT.md`
+
+Primary contact email:
+- contact@simplytechsolutions.dev
+
 ## Contributing
 
 Contributions are welcome via issues and pull requests.
