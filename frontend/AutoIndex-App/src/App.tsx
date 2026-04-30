@@ -64,7 +64,7 @@ function App() {
       let res: Response
       if (selectedFiles.length > 0) {
         const formData = new FormData()
-        selectedFiles.forEach((file) => formData.append('files', file))
+        selectedFiles.forEach((file) => formData.append('files', file, file.name))
         res = await fetch('/api/organize/preview-upload', {
           method: 'POST',
           body: formData,
@@ -99,7 +99,7 @@ function App() {
       let res: Response
       if (selectedAnalysisFile) {
         const formData = new FormData()
-        formData.append('file', selectedAnalysisFile)
+        formData.append('file', selectedAnalysisFile, selectedAnalysisFile.name)
         res = await fetch('/api/analyze-upload', {
           method: 'POST',
           body: formData,
